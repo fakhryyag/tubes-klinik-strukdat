@@ -68,7 +68,7 @@ int main() {
                 } else {
                     x.nama = baca("Nama        : ");
                     x.penyakit = baca("Keluhan     : ");
-                    x.tanggal = baca("Tanggal   11(ex: 20-11-2026) : " );
+                    x.tanggal = baca("Tanggal   (ex: 20-11-2026) : " );
                     insertPasien(P, createPasien(x));
                     cout << "Pasien ditambahkan.\n";
                 }
