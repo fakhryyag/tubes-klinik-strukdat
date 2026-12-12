@@ -60,6 +60,9 @@ void hapusSemuaPasien(adrDokter P);
 int countPasien(adrDokter P);
 void dokterTerbanyak(ListDokter L);
 
+void sortDokter(ListDokter &L);
+void sortPasien(adrDokter P);
+
 void printAll(ListDokter L);
 void isiDataContoh(ListDokter &L);
 
