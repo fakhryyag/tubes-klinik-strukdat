@@ -1,4 +1,5 @@
 #include "klinik.h"
+#include <cctype>
 
 void createList(ListDokter &L) {
     L.first = NULL;
@@ -8,7 +9,7 @@ adrDokter createDokter(InfoDokter x) {
     adrDokter P = new Dokter;
     P->info = x;
     P->next = NULL;
-    P->pasien.first = NULL;
+    P->pasien.first = NULL;   // dokter baru belum punya pasien
     return P;
 }
 
@@ -193,6 +194,68 @@ void dokterTerbanyak(ListDokter L) {
     }
     cout << "Dokter dengan pasien terbanyak: dr. " << best->info.nama
          << " (" << countPasien(best) << " pasien)\n";
+}
+
+bool namaSebelum(string a, string b) {
+    for (size_t i = 0; i < a.size(); i++) {
+        a[i] = tolower((unsigned char)a[i]);
+    }
+    for (size_t i = 0; i < b.size(); i++) {
+        b[i] = tolower((unsigned char)b[i]);
+    }
+    return a < b;
+}
+
+void sortDokter(ListDokter &L) {
+    if (L.first == NULL || L.first->next == NULL) {
+        cout << "Data dokter kurang dari 2, tidak perlu diurutkan.\n";
+        return;
+    }
+    adrDokter sorted = NULL;
+    adrDokter P = L.first;
+    while (P != NULL) {
+        adrDokter nextP = P->next;
+        if (sorted == NULL || namaSebelum(P->info.nama, sorted->info.nama)) {
+            P->next = sorted;
+            sorted = P;
+        } else {
+            adrDokter Q = sorted;
+            while (Q->next != NULL && !namaSebelum(P->info.nama, Q->next->info.nama)) {
+                Q = Q->next;
+            }
+            P->next = Q->next;
+            Q->next = P;
+        }
+        P = nextP;
+    }
+    L.first = sorted;
+    cout << "Dokter berhasil diurutkan berdasarkan nama (A-Z).\n";
+}
+
+void sortPasien(adrDokter P) {
+    if (P->pasien.first == NULL || P->pasien.first->next == NULL) {
+        cout << "Pasien kurang dari 2, tidak perlu diurutkan.\n";
+        return;
+    }
+    adrPasien sorted = NULL;
+    adrPasien C = P->pasien.first;
+    while (C != NULL) {
+        adrPasien nextC = C->next;
+        if (sorted == NULL || namaSebelum(C->info.nama, sorted->info.nama)) {
+            C->next = sorted;
+            sorted = C;
+        } else {
+            adrPasien Q = sorted;
+            while (Q->next != NULL && !namaSebelum(C->info.nama, Q->next->info.nama)) {
+                Q = Q->next;
+            }
+            C->next = Q->next;
+            Q->next = C;
+        }
+        C = nextC;
+    }
+    P->pasien.first = sorted;
+    cout << "Pasien berhasil diurutkan berdasarkan nama (A-Z).\n";
 }
 
 void printAll(ListDokter L) {
