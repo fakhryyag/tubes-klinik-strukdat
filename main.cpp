@@ -9,7 +9,7 @@ string baca(string label) {
 }
 
 void menu() {
-    cout << "\n=========== KLINIK MAMANK ===========\n"
+    cout << "\n=========== KLINIK  ===========\n"
          << "1.  Tambah dokter\n"
          << "2.  Cari dokter\n"
          << "3.  Tampilkan dokter\n"
@@ -21,6 +21,8 @@ void menu() {
          << "9.  Tampilkan semua data\n"
          << "10. Dokter dengan pasien terbanyak\n"
          << "11. Muat data contoh\n"
+         << "12. Urutkan dokter berdasarkan nama\n"
+         << "13. Urutkan pasien dokter berdasarkan nama\n"
          << "0.  Keluar\n"
          << "Pilih: ";
 }
@@ -66,7 +68,7 @@ int main() {
                 } else {
                     x.nama = baca("Nama        : ");
                     x.penyakit = baca("Keluhan     : ");
-                    x.tanggal = baca("Tanggal   (ex: 20-11-2026)    : " );
+                    x.tanggal = baca("Tanggal   11(ex: 20-11-2026) : " );
                     insertPasien(P, createPasien(x));
                     cout << "Pasien ditambahkan.\n";
                 }
@@ -94,6 +96,18 @@ int main() {
             dokterTerbanyak(L);
         } else if (pilih == "11") {
             isiDataContoh(L);
+        } else if (pilih == "12") {
+            sortDokter(L);
+            printDokter(L);
+        } else if (pilih == "13") {
+            adrDokter P = findDokter(L, baca("ID dokter: "));
+            if (P == NULL) {
+                cout << "Dokter tidak ditemukan.\n";
+            } else {
+                sortPasien(P);
+                cout << "Pasien dr. " << P->info.nama << ":\n";
+                printPasien(P);
+            }
         } else if (pilih != "0") {
             cout << "Pilihan tidak valid.\n";
         }
